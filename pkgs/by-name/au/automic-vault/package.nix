@@ -11,6 +11,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "automic-vault";
   version = "4.25.2";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  # Automic Vault's source is public, but its app and CLI only trust code signed
+  # by its Apple Developer team, and the app's Keychain access comes from its
+  # Developer ID provisioning profile. Only its own signed release can work.
   src = fetchurl {
     url = "https://github.com/automic-vault/automic-vault/releases/download/${finalAttrs.version}/Automic-Vault-${finalAttrs.version}.dmg";
     hash = "sha256-Wf+Ot9oxaKUmGoTLzP0gTB3WeGis8zat9h2t602L9+k=";
@@ -40,7 +46,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
-  versionCheckProgramArg = "--version";
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
 
@@ -56,6 +61,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       Several features expect the app at /Applications/Automic Vault.app and a
       root-owned copy of `av` at /usr/local/bin/av, which this package does
       not create on its own.
+
+      Its release builds send product metrics to PostHog under a random
+      installation ID, with no setting to turn this off, as described at
+      https://www.automicvault.com/privacy/.
     '';
     homepage = "https://www.automicvault.com";
     downloadPage = "https://github.com/automic-vault/automic-vault/releases";
@@ -64,6 +73,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     platforms = [ "aarch64-darwin" ];
     mainProgram = "av";
+    mainDarwinApp = "Automic Vault.app";
     maintainers = [ ];
   };
 })
