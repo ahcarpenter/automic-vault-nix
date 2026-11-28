@@ -9,11 +9,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "automic-vault";
-  version = "4.21.2";
+  version = "4.25.2";
 
   src = fetchurl {
     url = "https://github.com/automic-vault/automic-vault/releases/download/${finalAttrs.version}/Automic-Vault-${finalAttrs.version}.dmg";
-    hash = "sha256-AvgaYPYi0MrqSz/KDu9HjWqHPvrYU57LGyIdJa2zw/A=";
+    hash = "sha256-Wf+Ot9oxaKUmGoTLzP0gTB3WeGis8zat9h2t602L9+k=";
   };
 
   nativeBuildInputs = [ undmg ];
