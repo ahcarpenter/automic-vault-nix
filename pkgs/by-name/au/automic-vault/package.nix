@@ -62,8 +62,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       root-owned copy of `av` at /usr/local/bin/av, which this package does
       not create on its own.
 
-      Its release builds send product metrics to PostHog under a random
-      installation ID, with no setting to turn this off, as described at
+      The app in this package is an Automic Vault release build, so it sends
+      product metrics to PostHog under a random installation ID, with no
+      setting to turn this off, as described at
       https://www.automicvault.com/privacy/.
     '';
     homepage = "https://www.automicvault.com";
