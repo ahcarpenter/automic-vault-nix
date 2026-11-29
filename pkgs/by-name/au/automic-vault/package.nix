@@ -30,11 +30,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/Applications $out/bin
-    cp -R "Automic Vault.app" $out/Applications
+    cp -R "${finalAttrs.meta.mainDarwinApp}" $out/Applications
     # A copy, as Automic Vault installs at /usr/local/bin/av, not a link into
     # the bundle: once code inside a notarized bundle runs, macOS protects the
     # bundle with com.apple.macl, and the Nix daemon can no longer delete it.
-    cp "Automic Vault.app/Contents/MacOS/av" $out/bin/av
+    cp "${finalAttrs.meta.mainDarwinApp}/Contents/MacOS/av" $out/bin/av
 
     runHook postInstall
   '';
